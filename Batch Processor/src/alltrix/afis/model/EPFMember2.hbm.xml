@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping
+>
+    <class
+        name="alltrix.afis.model.EPFMember2"
+        table="AFIS"
+    >
+
+        <id
+            name="CIF_NO"
+            column="CIF_NO"
+            type="java.lang.String"
+            length="19"
+        >
+            <generator class="assigned">
+              <!--  
+                  To add non XDoclet generator parameters, create a file named 
+                  hibernate-generator-params-EPFMember2.xml 
+                  containing the additional parameters and place it in your merge dir. 
+              --> 
+            </generator>
+        </id>
+
+        <property
+            name="STG_MEMNO"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="STG_MEMNO"
+            length="10"
+        />
+
+        <property
+            name="STG_LFTMIN"
+            type="blob"
+            update="true"
+            insert="true"
+            column="STG_LFTMIN"
+            length="512"
+        />
+
+        <property
+            name="STG_RGTMIN"
+            type="blob"
+            update="true"
+            insert="true"
+            column="STG_RGTMIN"
+            length="512"
+        />
+
+        <property
+            name="STG_LFTHUMBPR"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="STG_LFTHUMBPR"
+            length="2"
+        />
+
+        <property
+            name="STG_RGTHUMBPR"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="STG_RGTHUMBPR"
+            length="2"
+        />
+
+        <property
+            name="DATA_CHANNEL"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="DATA_CHANNEL"
+            length="1"
+        />
+
+        <property
+            name="LFT_INDICATOR"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="LFT_INDICATOR"
+            length="3"
+        />
+
+        <property
+            name="RGT_INDICATOR"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="RGT_INDICATOR"
+            length="3"
+        />
+
+        <property
+            name="DT_DOWNLOAD_JPN"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="DT_DOWNLOAD_JPN"
+        />
+
+        <property
+            name="DT_UPLOAD_DB"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="DT_UPLOAD_DB"
+        />
+
+        <property
+            name="DT_VERIFY"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="DT_VERIFY"
+        />
+
+        <property
+            name="VERIFY_CHANNEL"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="VERIFY_CHANNEL"
+            length="1"
+        />
+
+        <property
+            name="DT_REPLACE"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="DT_REPLACE"
+        />
+
+        <property
+            name="DT_VERIFY_REMOVED"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="DT_VERIFY_REMOVED"
+        />
+
+        <!--
+            To add non XDoclet property mappings, create a file named
+                hibernate-properties-EPFMember2.xml
+            containing the additional properties and place it in your merge dir.
+        -->
+
+    </class>
+
+</hibernate-mapping>

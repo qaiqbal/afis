@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"
+    "http://www.springframework.org/dtd/spring-beans.dtd">
+
+<beans>
+	
+	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" 
+    	destroy-method="close">
+	    <property name="driverClassName"><value>com.ibm.db2.jcc.DB2Driver</value></property>
+  		<property name="url"><value>jdbc:db2://127.0.0.1:50000/EAFIS:driverType=4;fullyMaterializeLobData=true;fullyMaterializeInputStreams=true;progressiveStreaming=2;progresssiveLocators=2;</value></property>
+        <property name="username"><value>afis</value></property>
+		<property name="password"><value>qwerty</value></property>
+	</bean>
+		
+
+    <!-- Hibernate SessionFactory -->
+    <bean id="sessionFactory" class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">
+        <property name="dataSource"><ref local="dataSource"/></property>
+        <property name="mappingResources">
+            <list>
+                <!--<value>alltrix/afis/model/EPFMember.hbm.xml</value>-->
+                <value>alltrix/afis/model/EPFMember2.hbm.xml</value>
+                <value>alltrix/afis/model/Statistics.hbm.xml</value>
+		    <value>alltrix/afis/model/BatchStatus.hbm.xml</value>
+		    <value>alltrix/afis/model/User.hbm.xml</value>
+		    <value>alltrix/afis/model/DTVerifyStatus.hbm.xml</value>
+                
+            </list>
+        </property>
+        <property name="hibernateProperties">
+        <props>
+            <prop key="hibernate.dialect">org.hibernate.dialect.DB2Dialect</prop>
+            <prop key="hibernate.hbm2ddl.auto">update</prop>
+            <prop key="hibernate.connection.autocommit">true</prop>
+            <prop key="hibernate.show_sql">false</prop>  
+        </props>
+        </property>
+    </bean>
+
+    <!-- Transaction manager for a single Hibernate SessionFactory (alternative to JTA) -->
+    <bean id="transactionManager" class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>
+
+    <bean id="epfMemberDAO" class="alltrix.afis.dao.EPFMemberDao" singleton="true">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>
+
+    <bean id="epfMemberDAO2" class="alltrix.afis.dao.EPFMemberDao2" singleton="true">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>    
+
+    <bean id="statsDAO" class="alltrix.afis.dao.StatisticsDao" singleton="true">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>
+	
+	<bean id="batchStatusService" class="alltrix.afis.dao.BatchStatusDao" singleton="true">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>
+	
+	<bean id="userService" class="alltrix.afis.dao.UserDao" singleton="true">
+        <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean>
+    
+    <!-- a read only chat service for web access -->
+    <bean id="statsService" class="alltrix.afis.service.StatisticsService" singleton="true">
+        <property name="dao"><ref local="statsDAO"/></property>
+    </bean>
+
+    <bean id="dtVerifyStatusDAO" class="alltrix.afis.dao.DtVerifyStatusDao" singleton="true">
+            <property name="sessionFactory"><ref local="sessionFactory"/></property>
+    </bean> 
+</beans>

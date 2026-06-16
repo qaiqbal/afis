@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping
+>
+    <class
+        name="alltrix.afis.model.Statistics"
+        table="AFISStats"
+    >
+
+        <id
+            name="id"
+            column="id"
+            type="int"
+        >
+            <generator class="native">
+              <!--  
+                  To add non XDoclet generator parameters, create a file named 
+                  hibernate-generator-params-Statistics.xml 
+                  containing the additional parameters and place it in your merge dir. 
+              --> 
+            </generator>
+        </id>
+
+        <property
+            name="batchSucess"
+            type="int"
+            update="true"
+            insert="true"
+            column="batchSucess"
+        />
+
+        <property
+            name="batchTotal"
+            type="int"
+            update="true"
+            insert="true"
+            column="batchTotal"
+        />
+
+        <property
+            name="day"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="ADay"
+            length="7"
+        />
+
+        <property
+            name="fetchSuccess"
+            type="int"
+            update="true"
+            insert="true"
+            column="fetchSuccess"
+        />
+
+        <property
+            name="fetchTotal"
+            type="int"
+            update="true"
+            insert="true"
+            column="fetchTotal"
+        />
+
+        <property
+            name="regSuccess"
+            type="int"
+            update="true"
+            insert="true"
+            column="regSuccess"
+        />
+
+        <property
+            name="regTotal"
+            type="int"
+            update="true"
+            insert="true"
+            column="regTotal"
+        />
+
+        <property
+            name="modified"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="modified"
+        />
+
+        <property
+            name="serverName"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="serverName"
+            length="20"
+        />
+
+        <!--
+            To add non XDoclet property mappings, create a file named
+                hibernate-properties-Statistics.xml
+            containing the additional properties and place it in your merge dir.
+        -->
+
+    </class>
+
+</hibernate-mapping>

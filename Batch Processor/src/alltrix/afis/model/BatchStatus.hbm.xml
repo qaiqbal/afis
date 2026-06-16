@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-mapping PUBLIC
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN" 
+    "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping
+>
+    <class
+        name="alltrix.afis.model.BatchStatus"
+    >
+
+        <id
+            name="id"
+            column="id"
+            type="int"
+        >
+            <generator class="native">
+              <!--  
+                  To add non XDoclet generator parameters, create a file named 
+                  hibernate-generator-params-BatchStatus.xml 
+                  containing the additional parameters and place it in your merge dir. 
+              --> 
+            </generator>
+        </id>
+
+        <property
+            name="batchFilename"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="batchFilename"
+        />
+
+        <property
+            name="batchLogFilename"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="batchLogFilename"
+        />
+
+        <property
+            name="processed"
+            type="java.util.Date"
+            update="true"
+            insert="true"
+            column="processed"
+        />
+
+        <property
+            name="statusCode"
+            type="int"
+            update="true"
+            insert="true"
+            column="statusCode"
+        />
+
+        <property
+            name="count"
+            type="int"
+            update="true"
+            insert="true"
+            column="ACount"
+        />
+
+        <property
+            name="serverName"
+            type="java.lang.String"
+            update="true"
+            insert="true"
+            column="serverName"
+            length="20"
+        />
+
+        <!--
+            To add non XDoclet property mappings, create a file named
+                hibernate-properties-BatchStatus.xml
+            containing the additional properties and place it in your merge dir.
+        -->
+
+    </class>
+
+</hibernate-mapping>
