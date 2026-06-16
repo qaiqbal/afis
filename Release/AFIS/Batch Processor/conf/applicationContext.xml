@@ -4,14 +4,45 @@
 
 <beans>
 
+    <bean id="environmentVariablesConfiguration" class="org.jasypt.encryption.pbe.config.EnvironmentStringPBEConfig" singleton="true">
+        <property name="algorithm"><value>PBEWithMD5AndDES</value></property>
+        <property name="passwordEnvName"><value>APP_ENCRYPTION_KEY</value></property>
+    </bean>
 
-	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" 
-    	destroy-method="close">
-	    <property name="driverClassName"><value>com.ibm.db2.jcc.DB2Driver</value></property>
-  		<property name="url"><value>jdbc:db2://127.0.0.1:50000/EAFIS:driverType=4;fullyMaterializeLobData=true;fullyMaterializeInputStreams=true;progressiveStreaming=2;progresssiveLocators=2;</value></property>
-        <property name="username"><value>afis</value></property>
-		<property name="password"><value>qwerty</value></property>
-	</bean>
+    <bean id="configurationEncryptor" class="org.jasypt.encryption.pbe.StandardPBEStringEncryptor" singleton="true">
+        <property name="config"><ref bean="environmentVariablesConfiguration" /></property>
+    </bean>
+
+    <bean id="decryptedUrl" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean" singleton="true">
+        <property name="targetObject"><ref bean="configurationEncryptor" /></property>
+        <property name="targetMethod"><value>decrypt</value></property>
+        <property name="arguments">
+            <list><value>3sSn08nAHzIIQz2Xs9JI5cGZP6ewKczrNSmsfRehuBooXv8jx1VfYZOUfdKApr6sPEiFmw/MGBD/fAQ/nYOD6XC2axkObZ7DEm9tbe8+hO4YGWTp4rxq7ALcxw+zmFSUrMMjfVK3dgMAKMbpRstJKUneFvp+a6abK4pDM/x+3mmR2WAn4uVs/anJdp3Ftc02p7sqizZkiFa19ypEw0vEjgLkGwrXz3G8</value></list>
+        </property>
+    </bean>
+
+    <bean id="decryptedUsername" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean" singleton="true">
+        <property name="targetObject"><ref bean="configurationEncryptor" /></property>
+        <property name="targetMethod"><value>decrypt</value></property>
+        <property name="arguments">
+            <list><value>hlypb8wuvyK+GOT6QOXLcg==</value></list>
+        </property>
+    </bean>
+
+    <bean id="decryptedPassword" class="org.springframework.beans.factory.config.MethodInvokingFactoryBean" singleton="true">
+        <property name="targetObject"><ref bean="configurationEncryptor" /></property>
+        <property name="targetMethod"><value>decrypt</value></property>
+        <property name="arguments">
+            <list><value>dD46UhjEr06Ywo5aB2wTOw==</value></list>
+        </property>
+    </bean>
+
+    <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource" destroy-method="close" singleton="true">
+        <property name="driverClassName"><value>com.ibm.db2.jcc.DB2Driver</value></property>
+        <property name="url"><ref bean="decryptedUrl"/></property>
+        <property name="username"><ref bean="decryptedUsername"/></property>
+        <property name="password"><ref bean="decryptedPassword"/></property>
+    </bean>
 
     <!-- Hibernate SessionFactory -->
     <bean id="sessionFactory" class="org.springframework.orm.hibernate3.LocalSessionFactoryBean">

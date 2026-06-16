@@ -9,7 +9,8 @@ set HB=%LIB%/hibernate3.jar;%LIB%/jta.jar;%LIB%/dom4j-1.6.jar;%LIB%/commons-coll
 set WS=%LIB%/jaxb-api.jar;%LIB%/jaxb-libs.jar;%LIB%/jaxb-impl.jar;%LIB%/jax-qname.jar;%LIB%/relaxngDatatype.jar;%LIB%/xsdlib.jar
 set CM=%LIB%/commons-codec-1.3.jar;%LIB%/commons-dbcp-1.2.1.jar;%LIB%/commons-pool-1.2.jar
 set DB=%LIB%/db2jcc.jar;%LIB%/db2jcc_license_c.jar;%LIB%/db2jcc_license_cu.jar
+set ENC=%LIB%/jasypt-1.9.3.jar
 set CONF=%AFIS_HOME%/conf
 echo Using JAVA_HOME:       %JAVA_HOME%
 
-java -classpath %CP%;%SP%;%HB%;%WS%;%CM%;%DB%;%CONF% alltrix.afis.BatchPreProcessor ../../../StoreProcess ../../../StoreProcess2 ./StoreProcessErr ./PrebatchLog PALAU
+java -classpath %CP%;%SP%;%HB%;%WS%;%CM%;%DB%;%ENC%;%CONF% alltrix.afis.BatchPreProcessor ../../../StoreProcess ../../../StoreProcess2 ./StoreProcessErr ./PrebatchLog PALAU
